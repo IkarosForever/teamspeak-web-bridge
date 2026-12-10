@@ -1,0 +1,68 @@
+TeamSpeak Web 完整部署说明
+===========================
+
+一、部署包内容
+
+- Node.js 18.20.8 x64 安装包
+- TeamSpeak Web 网页程序
+- 每个网页用户独立运行的原生 TS3 桥接程序
+- 一键部署.cmd
+- 一键启动.cmd
+- ServerQuery 密码重置功能
+- WebRTC STUN、固定 UDP 媒体端口和诊断日志
+
+二、部署前开放云服务器安全组
+
+必须添加以下入方向规则：
+
+1. TCP 3050：网页访问端口
+2. UDP 9987：TeamSpeak 3 语音端口
+3. UDP 40000-40100：网页 WebRTC 音频端口
+
+如果网页程序与 TS3 Server 位于同一台服务器，不要向公网开放 TCP 10011，
+ServerQuery 地址保持 127.0.0.1 即可。
+
+三、部署步骤
+
+1. 将压缩包完整解压到服务器本地文件夹，不要直接在压缩包内运行。
+2. 右键“一键部署.cmd”，选择“以管理员身份运行”。
+3. 在部署窗口填写：
+   - TS3 服务器地址：127.0.0.1
+   - ServerQuery 端口：10011
+   - TS3 语音端口：9987
+   - ServerQuery 用户名：serveradmin
+   - ServerQuery 密码：当前 serveradmin 密码
+   - STUN/TURN 地址：保持默认值
+4. 点击部署。程序会安装 Node.js、生成 .env、安装依赖并开放 Windows
+   防火墙 UDP 40000-40100。
+5. 部署完成后双击“一键启动.cmd”。窗口必须保持运行。
+6. 浏览器访问：http://服务器公网IP:3050
+
+四、忘记 serveradmin 密码
+
+重新运行“一键部署.cmd”，勾选“忘记 serveradmin 密码”选项，选择本机
+TS3 Server 的 ts3server.exe，输入新密码后执行部署。
+
+重置前建议备份 TS3 Server 目录中的 ts3server.sqlitedb。
+
+五、浏览器麦克风权限
+
+正式公网使用建议配置 HTTPS。现代浏览器通常不允许普通 HTTP 公网地址获取
+麦克风权限。仅临时测试时，可在 Edge 的
+edge://flags/#unsafely-treat-insecure-origin-as-secure 中加入完整网页地址。
+
+六、故障日志
+
+- 服务崩溃日志：logs\crashes
+- 网页用户意外离开日志：logs\unexpected-leaves
+- 一键部署启动日志：deployment-launch.log
+- 一键启动日志：startup-launch.log
+
+如果出现 WebRTC failed，请先确认云安全组和 Windows 防火墙均已开放
+UDP 40000-40100。更新后的日志会记录 host、srflx、relay 候选数量。
+
+七、多人语音
+
+原生桥接会分别缓冲和解码每个 TS3 说话者，再以固定 20 毫秒周期混音后发送
+到网页。多人同时说话时，浏览器收到的音频仍固定为每秒 50 包，不会按人数
+叠加发送速率。

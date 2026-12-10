@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+browser/node_modules/
+data/
+artifacts/
+.venv/
+*.part

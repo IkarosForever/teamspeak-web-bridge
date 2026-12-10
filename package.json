@@ -1,0 +1,38 @@
+{
+  "name": "teamspeak-web-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TeamSpeak 3 styled web interface with a ServerQuery-backed bridge.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "build:native-bridge": "cd native-bridge && cargo build --release",
+    "check:runtime": "node scripts/check-runtime.js",
+    "test:all": "npm run test:bridge && npm run test:bridge-join && npm run test:bridge-audio && npm run test:bridge-loopback && npm run test:ice-config && npm run test:voice-offer && npm run test:voice-single-session && npm run test:voice-start-failure && npm run test:query-idle",
+    "test:bridge": "node scripts/test-bridge-process.js",
+    "test:query-idle": "node scripts/test-query-idle.js",
+    "test:voice-offer": "node scripts/test-voice-offer.js",
+    "test:voice-single-session": "node scripts/test-voice-single-session.js",
+    "test:voice-start-failure": "node scripts/test-voice-start-failure.js",
+    "test:bridge-join": "node scripts/test-bridge-join.js",
+    "test:bridge-audio": "node scripts/test-bridge-audio-packets.js",
+    "test:bridge-loopback": "node scripts/test-bridge-loopback.js",
+    "test:ice-config": "node scripts/test-ice-config.js",
+    "test:native-loopback": "node scripts/test-native-bridge-loopback.js",
+    "check:bridge-join": "node scripts/check-bridge-join.js",
+    "check:native-bridge": "node scripts/check-native-bridge-toolchain.js"
+  },
+  "dependencies": {
+    "dotenv": "16.6.1",
+    "express": "4.22.2",
+    "werift": "0.23.0",
+    "ws": "8.21.0"
+  },
+  "overrides": {
+    "@peculiar/x509": "1.12.3"
+  },
+  "engines": {
+    "node": ">=18.18.0 <19"
+  }
+}

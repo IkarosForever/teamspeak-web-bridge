@@ -1,0 +1,19 @@
+[package]
+name = "teamspeak-web-native-bridge"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+audiopus = "0.2"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+cpal = "0.15"
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+slog = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tsclientlib = { version = "0.2", default-features = false, features = ["audio"] }
+tsproto-packets = "0.1"
+tsproto-types = "0.1"

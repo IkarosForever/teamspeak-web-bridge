@@ -1,0 +1,36 @@
+# Read every line at quiet, conversational and loud levels, then repeat at slow and fast rates.
+# Preserve natural breaths, lip sounds and pauses. Do not denoise these recordings.
+
+他打开卡包，把白色卡片放到桌边。
+它啪的一声掉下来，我立刻把它捡起来。
+请点击开始，再快速点击停止。
+把地图打开，等队友到达以后再出发。
+他打断我的话，但答案并不复杂。
+看看这个入口，可不可以直接打开？
+别急，等我把键盘和麦克风摆好。
+七十七只纸船轻轻飘过石桥。
+测试、测试，现在可以听见吗？
+不、怕、他、卡、开、打、吧、啪、踢、停。
+他他他，它它它，卡卡卡，啪啪啪。
+他打开它；他打开它；他快速地打开它。
+
+Please pick the black backpack and put it beside the keyboard.
+Take the top path, then quickly turn back.
+Click start, stop, and test the microphone.
+Peter packed a bright blue bag by the desk.
+Kate kept talking while the keyboard clicked.
+The quick test started, stopped, and started again.
+Pack, tap, kick, back, desk, start, click, stop.
+P P P, T T T, K K K, B B B, D D D, G G G.
+
+# Record these non-lexical sounds as clean targets.
+natural inhale
+natural exhale
+soft laugh
+loud laugh
+single cough
+short coughing sequence
+throat clear
+lip smack
+tongue click
+five seconds of natural pauses between short phrases

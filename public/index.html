@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TeamSpeak 3</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ts-window">
+      <section class="toolbar" aria-label="语音控制">
+        <button
+          id="microphoneMuteButton"
+          class="tool-button ts3-mute-button"
+          type="button"
+          title="麦克风未静音"
+          aria-label="麦克风未静音"
+          aria-pressed="false"
+        >
+          <img class="ts3-original-mute-icon" src="/assets/ts3-microphone-muted-original.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <button
+          id="serverMuteButton"
+          class="tool-button ts3-mute-button"
+          type="button"
+          title="服务器声音未静音"
+          aria-label="服务器声音未静音"
+          aria-pressed="false"
+        >
+          <img class="ts3-original-mute-icon" src="/assets/ts3-server-muted-original.svg" alt="" aria-hidden="true" />
+        </button>
+      </section>
+
+      <main class="client-layout">
+        <section class="upper-split">
+          <aside class="server-pane">
+            <div id="tree" class="tree empty-state">
+              <div class="tree-row server">
+                <span class="tree-icon server-glyph"></span>
+                <span>未连接</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="log-panel">
+          <div id="chatLog" class="chat-log"></div>
+          <div class="log-watermark" aria-hidden="true"></div>
+        </section>
+
+        <section class="tab-strip" aria-label="聊天标签">
+          <button id="serverChatTab" type="button" class="chat-tab">
+            <span class="tab-dot"></span>
+            <span id="serverTabName">未连接</span>
+          </button>
+          <button id="channelChatTab" type="button" class="chat-tab active">
+            <span class="tab-badge">A</span>
+            <span id="channelTabName">默认频道</span>
+          </button>
+          <div id="privateChatTabs" class="private-chat-tabs" aria-label="私聊标签"></div>
+        </section>
+
+        <form id="chatForm" class="chat-form">
+          <select id="targetMode" aria-label="消息目标">
+            <option value="3">服务器</option>
+            <option value="2">频道</option>
+            <option value="1">用户</option>
+          </select>
+          <input id="targetId" aria-label="目标 ID" type="number" min="0" value="0" />
+          <input id="chatInput" aria-label="聊天消息" placeholder="输入聊天消息..." />
+          <button id="sendButton" type="submit" title="发送">☺</button>
+        </form>
+      </main>
+
+      <footer class="statusbar">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusText">未连接</span>
+        <span id="bridgeText">语音桥接: 未启用</span>
+        <span id="latencyText">默认 (154 ms ± 1.1)</span>
+        <span class="signal-icon" aria-hidden="true"></span>
+      </footer>
+    </div>
+
+    <div id="connectionDialog" class="dialog-backdrop" hidden>
+      <section class="connect-dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <header class="dialog-titlebar" data-dialog-drag-handle>
+          <div class="dialog-title">
+            <span class="dialog-icon" aria-hidden="true"></span>
+            <span id="dialogTitle">连接</span>
+          </div>
+          <button id="dialogCloseButton" type="button" aria-label="关闭">×</button>
+        </header>
+
+        <form id="connectForm" autocomplete="off">
+          <div class="dialog-grid">
+            <label>
+              服务器密码(P):
+              <input id="password" name="password" type="password" />
+            </label>
+            <label class="nickname-field">
+              昵称(N):
+              <input id="nickname" name="nickname" placeholder="TeamSpeakUser" />
+            </label>
+          </div>
+
+          <div id="advancedFields" class="advanced-fields" hidden>
+            <label class="address-field">
+              服务器别名或地址(A):
+              <input id="host" name="host" placeholder="127.0.0.1" required />
+            </label>
+            <label>
+              Query 端口:
+              <input id="queryPort" name="queryPort" type="number" min="1" max="65535" required />
+            </label>
+            <label>
+              服务器端口:
+              <input id="serverPort" name="serverPort" type="number" min="1" max="65535" required />
+            </label>
+            <label>
+              Query 用户名:
+              <input id="username" name="username" placeholder="serveradmin" />
+            </label>
+          </div>
+
+          <div class="dialog-actions">
+            <button id="moreButton" class="more-button" type="button">▲ 更多(M)</button>
+            <span class="dialog-spacer"></span>
+            <button class="dialog-button" type="submit">连接(C)</button>
+            <button id="newTabButton" class="dialog-button" type="button">在新的标签中(T)</button>
+            <button id="cancelButton" class="dialog-button" type="button">取消</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div id="channelPasswordDialog" class="dialog-backdrop" hidden>
+      <section class="connect-dialog channel-password-dialog" role="dialog" aria-modal="true" aria-labelledby="channelPasswordTitle">
+        <header class="dialog-titlebar" data-dialog-drag-handle>
+          <div class="dialog-title">
+            <span class="dialog-icon" aria-hidden="true"></span>
+            <span id="channelPasswordTitle">频道密码</span>
+          </div>
+        </header>
+        <form id="channelPasswordForm" autocomplete="off">
+          <label class="channel-password-label">
+            <span>“<span id="channelPasswordChannelName"></span>”需要密码:</span>
+            <input id="channelPasswordInput" type="password" required />
+          </label>
+          <div class="dialog-actions">
+            <span class="dialog-spacer"></span>
+            <button class="dialog-button" type="submit">进入</button>
+            <button id="channelPasswordCancelButton" class="dialog-button" type="button">取消</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div id="volumeDialog" class="dialog-backdrop" hidden>
+      <section class="connect-dialog volume-dialog" role="dialog" aria-modal="true" aria-labelledby="volumeTitle">
+        <header class="dialog-titlebar" data-dialog-drag-handle>
+          <div class="dialog-title">
+            <span class="dialog-icon" aria-hidden="true"></span>
+            <span id="volumeTitle">音量</span>
+          </div>
+        </header>
+        <form id="volumeForm">
+          <div class="volume-slider-row">
+            <input id="volumeSlider" type="range" min="-20" max="20" step="0.5" value="0" aria-label="用户音量" />
+            <output id="volumeValue">+0.0 dB</output>
+          </div>
+          <p id="volumeWarning" class="volume-warning"></p>
+          <p>主音量: 0.0 dB</p>
+          <div class="dialog-actions">
+            <button id="volumeResetButton" class="dialog-button" type="button">还原(R)</button>
+            <span class="dialog-spacer"></span>
+            <button class="dialog-button" type="submit">OK</button>
+            <button id="volumeCancelButton" class="dialog-button" type="button">Cancel</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div id="voiceDetectionDialog" class="dialog-backdrop voice-detection-backdrop" hidden>
+      <section class="voice-detection-panel" role="dialog" aria-modal="true" aria-labelledby="voiceDetectionTitle">
+        <span class="radio-dot" aria-hidden="true"></span>
+        <span id="voiceDetectionTitle" class="voice-label" data-dialog-drag-handle>语音设置</span>
+        <label class="mode-label" for="voiceDetectionMode">模式</label>
+        <select class="mode-select" id="voiceDetectionMode" disabled>
+          <option value="volume-gate">Volume Gate</option>
+        </select>
+        <section class="scale-frame" aria-label="音量刻度尺">
+          <div class="scale-canvas" id="voiceDetectionScaleCanvas">
+            <div class="level-bar" id="voiceGateMeter" aria-hidden="true"></div>
+            <svg class="scale-art" viewBox="0 0 1035 34" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
+              <g id="voiceDetectionScaleLabels" font-family="Arial, sans-serif" font-size="8" fill="#555" text-anchor="middle"></g>
+              <g id="voiceDetectionScaleTicks" stroke="#000" stroke-width="1"></g>
+            </svg>
+            <div class="gate-marker" id="voiceGateThresholdMarker" role="slider" aria-label="语音检测阈值" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="-30" tabindex="0">
+              <svg viewBox="0 0 60 34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M15.5 5.5 L43.5 5.5 L29.5 8.5 Z" fill="#e6e6e6" />
+                <line x1="15.5" y1="5.5" x2="43.5" y2="5.5" stroke="#000" stroke-width="1" />
+                <line x1="15.5" y1="5.5" x2="29.5" y2="8.5" stroke="#000" stroke-width="1" />
+                <line x1="43.5" y1="5.5" x2="29.5" y2="8.5" stroke="#000" stroke-width="1" />
+                <line x1="29.5" y1="8.5" x2="29.5" y2="24.5" stroke="#000" stroke-width="1" />
+                <path d="M15.5 28.5 L43.5 28.5 L29.5 24.5 Z" fill="#e6e6e6" />
+                <line x1="15.5" y1="28.5" x2="43.5" y2="28.5" stroke="#000" stroke-width="1" />
+                <line x1="15.5" y1="28.5" x2="29.5" y2="24.5" stroke="#000" stroke-width="1" />
+                <line x1="43.5" y1="28.5" x2="29.5" y2="24.5" stroke="#000" stroke-width="1" />
+              </svg>
+            </div>
+            <div class="peak-triangle left-peak" id="voiceGateLeftPeak" aria-hidden="true"><svg viewBox="0 0 44 5" xmlns="http://www.w3.org/2000/svg"><path d="M1 4.5 L43 4.5 L22 0.5 Z" /></svg></div>
+            <div class="peak-triangle right-peak" id="voiceGateRightPeak" aria-hidden="true"><svg viewBox="0 0 44 5" xmlns="http://www.w3.org/2000/svg"><path d="M1 4.5 L43 4.5 L22 0.5 Z" /></svg></div>
+          </div>
+        </section>
+        <button class="test-button" id="voiceDetectionTestButton" type="button">开始测试</button>
+        <span class="status-dot" id="voiceDetectionTestIndicator" aria-hidden="true"></span>
+        <span class="status-message" id="voiceDetectionStatusMessage"></span>
+        <section class="noise-panel model-panel" aria-label="降噪模型">
+          <label class="noise-toggle model-option" for="voiceModelDeepFilter">
+            <input id="voiceModelDeepFilter" class="noise-checkbox" type="checkbox" aria-label="DeepFilterNet" />
+            <span class="noise-title">DeepFilterNet</span>
+          </label>
+          <label class="noise-toggle model-option model-option-gtcrn" for="voiceModelGtcrn">
+            <input id="voiceModelGtcrn" class="noise-checkbox" type="checkbox" aria-label="自研模型" />
+            <span class="noise-title">自研模型</span>
+          </label>
+          <span id="voiceNoiseModelStatus" class="noise-model-status" aria-live="polite">未启用降噪</span>
+          <div class="slider-track"></div>
+          <div id="voiceNoiseThumb" class="slider-thumb" aria-hidden="true"></div>
+          <input id="voiceNoiseLevel" class="slider-input" type="range" min="0" max="3" step="1" value="1" aria-label="当前降噪模型强度" />
+          <div class="slider-focus-ring" aria-hidden="true"></div>
+          <span class="tick tick-0" aria-hidden="true"></span>
+          <span class="tick tick-1" aria-hidden="true"></span>
+          <span class="tick tick-2" aria-hidden="true"></span>
+          <span class="tick tick-3" aria-hidden="true"></span>
+          <span class="range-label range-label-min">1</span>
+          <span class="range-label model-level-label">当前强度：<b id="voiceNoiseLevelValue">2</b>/4</span>
+          <span class="range-label range-label-max">4</span>
+        </section>
+        <button id="voiceDetectionApplyButton" class="dialog-button voice-detection-apply" type="button">Apply</button>
+      </section>
+    </div>
+
+    <div id="userContextMenu" class="user-context-menu" role="menu" hidden>
+      <button id="startTextChatMenuItem" type="button" role="menuitem">开始文字聊天(O)</button>
+      <button id="adjustVolumeMenuItem" type="button" role="menuitem">调整音量(V)</button>
+    </div>
+
+    <div id="selfContextMenu" class="user-context-menu" role="menu" hidden>
+      <button id="voiceDetectionMenuItem" type="button" role="menuitem">语音设置</button>
+    </div>
+
+    <script src="/gtcrn-runtime.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

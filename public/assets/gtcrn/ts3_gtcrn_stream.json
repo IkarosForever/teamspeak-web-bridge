@@ -1,0 +1,15 @@
+{
+  "sampleRate": 48000,
+  "nFft": 1024,
+  "windowLength": 1024,
+  "hopLength": 512,
+  "outputChunkSamples": 256,
+  "window": "sqrt_hann",
+  "lookaheadFrames": 0,
+  "frequencies": 513,
+  "stateShape": [
+    2,
+    65,
+    8
+  ]
+}

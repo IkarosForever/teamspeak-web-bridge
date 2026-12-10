@@ -1,0 +1,7 @@
+当外部网站使用http://新服务器公网IP:3050时，无法获得麦克风权限时：
+1. 在 Edge 地址栏输入：
+edge://flags/#unsafely-treat-insecure-origin-as-secure
+2. 找到 Insecure origins treated as secure。
+3. 在输入框中完整填写：
+http://新服务器公网IP:3050
+4. 将选项改成 Enabled。

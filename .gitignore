@@ -1,0 +1,13 @@
+node_modules/
+.env
+npm-debug.log*
+logs/
+dist/
+native-bridge/target/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+ml/ts3_denoiser/data/
+ml/ts3_denoiser/artifacts/
+ml/ts3_denoiser/.venv/
